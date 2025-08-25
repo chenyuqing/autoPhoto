@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <title>轻量版图片浏览器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>图片浏览器</h1>
+            <div class="controls">
+                <input type="file" id="folderInput" webkitdirectory multiple accept="image/*" style="display: none;">
+                <button id="selectFolderBtn" class="btn btn-primary">选择图片文件夹</button>
+            </div>
+            <div class="folder-path" id="folderPath" style="display: none;">
+                <span class="folder-icon">📁</span>
+                <span class="folder-text" id="folderPathText">未选择文件夹</span>
+                <button id="changeFolderBtn" class="btn btn-secondary btn-small" title="重新选择文件夹">更换</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="image-container" id="imageContainer">
+                <div class="placeholder">
+                    <i class="icon">📁</i>
+                    <p>请选择包含图片的文件夹开始浏览</p>
+                </div>
+            </div>
+
+            <div class="image-controls" id="imageControls" style="display: none;">
+                <div class="playback-controls">
+                    <button id="prevBtn" class="btn btn-control">⏮</button>
+                    <button id="playPauseBtn" class="btn btn-control">⏸</button>
+                    <button id="nextBtn" class="btn btn-control">⏭</button>
+                    <button id="webFullscreenBtn" class="btn btn-control" title="网页内全屏">⛶</button>
+                    <button id="fullscreenBtn" class="btn btn-control" title="桌面全屏">🖥</button>
+                </div>
+
+                <div class="settings-controls">
+                    <label for="intervalInput">切换间隔:</label>
+                    <input type="number" id="intervalInput" min="1" max="30" value="3" step="0.5">
+                    <span>秒</span>
+                </div>
+
+                <div class="image-info" id="imageInfo">
+                    <span id="imageIndex">0 / 0</span>
+                    <span id="imageName">-</span>
+                </div>
+            </div>
+        </main>
+
+        <div class="progress-bar" id="progressBar" style="display: none;">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>加载图片中...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display: none;">
+            <p></p>
+            <button id="dismissError" class="btn btn-secondary">关闭</button>
+        </div>
+        
+        <div class="fullscreen-exit-hint" id="fullscreenHint">
+            点击图片、按空格键或点击全屏按钮退出全屏
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
